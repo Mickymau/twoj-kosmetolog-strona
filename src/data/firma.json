@@ -101,8 +101,8 @@
     "zrodlo": "OpenStreetMap (Nominatim) 2026-11-04"
   },
   "formularzKlucz": {
-    "wartosc": "WSTAW-KLUCZ-WEB3FORMS",
-    "status": "❓",
-    "zrodlo": "Web3Forms access key — wygenerować na web3forms.com na skrzynkę, która ma dostawać wiadomości (klucz jest publiczny z założenia)"
+    "wartosc": "2a156cdd-fd31-46fa-8120-83f90c2ddb2e",
+    "status": "N",
+    "zrodlo": "Web3Forms access key (publiczny z założenia), konto Michała 2026-12-01; odbiorca na razie Gmail Michała — przed oddaniem zmienić na skrzynkę Malwiny"
   }
 }
