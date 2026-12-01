@@ -239,6 +239,8 @@
 .pole--zgoda label { font-weight: 400; font-size: var(--fs-small); color: var(--text-2); }
 .formularz__ukryte { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .formularz .btn { justify-self: start; }
+.formularz .btn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
+.formularz__status { margin: 0; padding: var(--s-3) var(--s-4); border-left: 3px solid var(--bordo); background: var(--bg); color: var(--text); font-size: var(--fs-small); }
 @media (max-width: 599.98px) { .formularz { padding: var(--s-5); } .formularz .btn { justify-self: stretch; } }
 
 /* ============ TEKST PRAWNY ============ */

@@ -60,7 +60,9 @@
       </div>
     </section>
 
-    <!-- Formularz „Nie wiem, od czego zacząć” — Netlify Forms (BRIEF 6.7). Treść: dok. 07 sekcja 7 -->
+    <!-- Formularz „Nie wiem, od czego zacząć” (BRIEF 6.7). Treść: dok. 07 sekcja 7.
+         Wysyłka: Web3Forms (strona stoi na GitHub Pages — brak własnego backendu). Klucz w firma.json „formularzKlucz”
+         (publiczny z założenia, przypisany do skrzynki odbiorcy). Z JS: fetch + /dziekuje/; bez JS: zwykły POST + redirect. -->
     <section class="sekcja" id="formularz" aria-labelledby="kt-form">
       <div class="kontener duet duet--start">
         <div>
@@ -68,9 +70,12 @@
           <h2 id="kt-form">Napisz do mnie</h2>
           <p class="lead" style="margin-top:var(--s-4)">Napisz do mnie krótko, z czym obecnie zmaga się Twoja skóra. Podpowiem Ci, od której usługi najlepiej zacząć.</p>
         </div>
-        <form class="formularz" name="kontakt" method="POST" action="/dziekuje/" data-netlify="true" netlify-honeypot="pole-dodatkowe">
-          <input type="hidden" name="form-name" value="kontakt">
-          <p class="formularz__ukryte" aria-hidden="true"><label>Nie wypełniaj tego pola: <input name="pole-dodatkowe" tabindex="-1" autocomplete="off"></label></p>
+        <form class="formularz" name="kontakt" method="POST" action="https://api.web3forms.com/submit" data-formularz data-telefon="{{firma:telefon}}">
+          <input type="hidden" name="access_key" value="{{firma:formularzKlucz}}">
+          <input type="hidden" name="subject" value="Nowa wiadomość ze strony — Twój Kosmetolog">
+          <input type="hidden" name="from_name" value="Strona {{firma:nazwaKrotka}}">
+          <input type="hidden" name="redirect" value="{{firma:domena}}/dziekuje/">
+          <p class="formularz__ukryte" aria-hidden="true"><label>Nie wypełniaj tego pola: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
           <p class="pole">
             <label for="f-imie">Imię</label>
             <input id="f-imie" name="imie" type="text" autocomplete="given-name" required>
@@ -89,6 +94,7 @@
             <label for="f-zgoda">Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</label>
           </p>
           <button class="btn" type="submit">Wyślij wiadomość</button>
+          <p class="formularz__status" role="alert" hidden data-formularz-status></p>
         </form>
       </div>
     </section>

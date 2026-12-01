@@ -181,4 +181,36 @@
       new IntersectionObserver(([w], o) => { if (w.isIntersecting) { sch.classList.add('narysowana'); o.disconnect(); } }, { threshold: 0.3 }).observe(sch);
     }
   }
+
+  // --- formularz kontaktowy (/kontakt/) → Web3Forms ---
+  // Wysyłka w tle; sukces → /dziekuje/, błąd → komunikat z telefonem, treść zostaje w polach. Bez JS działa zwykły POST + redirect.
+  const form = document.querySelector('[data-formularz]');
+  if (form) {
+    const status = form.querySelector('[data-formularz-status]');
+    const btn = form.querySelector('button[type="submit"]');
+    const tekstBtn = btn.textContent;
+    const pokaz = (txt) => { status.textContent = txt; status.hidden = false; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      status.hidden = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Wysyłam…';
+      const dane = new FormData(form);
+      const kontakt = String(dane.get('kontakt') || '').trim();
+      if (kontakt.includes('@')) dane.set('email', kontakt); // Web3Forms: pole „email” = adres do odpowiedzi
+      try {
+        const odp = await fetch(form.action, { method: 'POST', body: dane, headers: { Accept: 'application/json' } });
+        const json = await odp.json().catch(() => ({}));
+        if (!odp.ok || !json.success) throw new Error(json.message || `HTTP ${odp.status}`);
+        location.href = '/dziekuje/';
+      } catch (err) {
+        console.error('Formularz:', err);
+        const tel = form.dataset.telefon;
+        pokaz(`Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę${tel ? ` albo zadzwoń: ${tel}` : ''}.`);
+        btn.removeAttribute('aria-busy');
+        btn.textContent = tekstBtn;
+      }
+    });
+  }
 })();

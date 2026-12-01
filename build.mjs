@@ -84,6 +84,10 @@ function wczytajJson(plik) {
   }
 }
 const firma = wczytajJson('firma.json');
+// formularz kontaktowy: bez prawdziwego klucza Web3Forms wiadomości przepadają — online (podgląd / prod) to błąd
+if (firma && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(firma.formularzKlucz?.wartosc || '')) {
+  (PROD || PODGLAD ? blad : ostrz)('firma.json: „formularzKlucz” nie jest kluczem Web3Forms (UUID) — formularz kontaktowy nie wyśle wiadomości');
+}
 const cennik = wczytajJson('cennik.json');
 const slub = wczytajJson('slub.json');
 stop();

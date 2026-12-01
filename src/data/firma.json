@@ -99,5 +99,10 @@
     "wartosc": "52.1933508,20.9385846",
     "status": "F",
     "zrodlo": "OpenStreetMap (Nominatim) 2026-11-04"
+  },
+  "formularzKlucz": {
+    "wartosc": "WSTAW-KLUCZ-WEB3FORMS",
+    "status": "❓",
+    "zrodlo": "Web3Forms access key — wygenerować na web3forms.com na skrzynkę, która ma dostawać wiadomości (klucz jest publiczny z założenia)"
   }
 }
